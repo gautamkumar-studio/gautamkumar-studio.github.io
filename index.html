@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overdue Invoice Reminder Generator for Contractors</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:30px auto;padding:0 16px;color:#1a1a1a}h1{font-size:26px}label{display:block;margin-top:12px;font-weight:600}input,select,textarea{width:100%;padding:8px;font-size:15px;box-sizing:border-box}button{margin-top:16px;padding:10px 18px;font-size:16px;background:#0a7d4b;color:#fff;border:0;border-radius:6px;cursor:pointer}.card{border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:14px;background:#fafafa;white-space:pre-wrap}.card h3{margin:0 0 6px;font-size:15px}.copy{font-size:13px;padding:4px 10px;margin-top:8px;background:#444}small{color:#666}</style></head><body>
+<h1>Overdue Invoice Reminder Generator</h1>
+<p>Fill in the details. Get a 4-step polite-to-firm reminder sequence (emails + a text) you can copy and send. Runs in your browser, nothing is stored or uploaded.</p>
+<label>Your business name<input id="biz" value="Green Leaf Landscaping"></label>
+<label>Your name<input id="me" value="Sam"></label>
+<label>Customer name<input id="cust" value="Mr. Johnson"></label>
+<label>Invoice number<input id="inv" value="1042"></label>
+<label>Amount due (USD)<input id="amt" type="number" value="450"></label>
+<label>Original due date<input id="due" type="date"></label>
+<label>How to pay (link or instructions)<input id="pay" value="https://your-payment-link.example"></label>
+<label>Late fee policy (leave blank for none)<input id="fee" placeholder="e.g. 1.5% per month after 30 days"></label>
+<label>Tone<select id="tone"><option value="friendly">Friendly</option><option value="neutral">Neutral</option><option value="firm">Firm</option></select></label>
+<button onclick="gen()">Generate reminders</button>
+<div id="out"></div>
+<p><small>Templates are general guidance, not legal advice. Check your state's rules before charging late fees.</small></p>
+<script>
+function v(i){return document.getElementById(i).value.trim()}
+function fmtDate(d){if(!d)return"the due date";var x=new Date(d+"T00:00:00");return x.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}
+function gen(){
+var b=v("biz"),me=v("me"),c=v("cust"),inv=v("inv"),amt=Number(v("amt")||0).toLocaleString("en-US",{style:"currency",currency:"USD"}),due=fmtDate(v("due")),pay=v("pay"),fee=v("fee"),t=v("tone");
+var open=t=="firm"?"This is a reminder that":"Hope you're doing well. Just a quick note that";
+var feeLine=fee?"\nPer our terms, a late fee ("+fee+") may apply to balances that remain unpaid.":"";
+var steps=[
+["Day 1 after due date: friendly nudge (email)","Subject: Quick reminder: Invoice #"+inv+"\n\nHi "+c+",\n\n"+open+" invoice #"+inv+" for "+amt+" was due on "+due+". If it's already on its way, thank you and please ignore this.\n\nYou can pay here: "+pay+"\n\nThanks,\n"+me+"\n"+b],
+["Day 7: follow-up (email)","Subject: Invoice #"+inv+" is now 7 days past due\n\nHi "+c+",\n\nI haven't seen payment for invoice #"+inv+" ("+amt+") yet. Could you let me know when I can expect it, or if there's a question about the work?\n\nPay online: "+pay+"\n\nThank you,\n"+me+"\n"+b],
+["Day 14: text message","Hi "+c+", it's "+me+" from "+b+". Invoice #"+inv+" ("+amt+") is 14 days past due. Pay here: "+pay+" . Reply if you need to talk it through. Thanks!"],
+["Day 30: final notice (email)","Subject: Final notice: Invoice #"+inv+" ("+amt+")\n\nHi "+c+",\n\nInvoice #"+inv+" for "+amt+" is now 30 days past due.\n\nPlease pay by "+pay+" or call me this week so we can settle it."+feeLine+"\n\nIf I don't hear back, I may need to pursue other options to collect.\n\nRegards,\n"+me+"\n"+b]
+];
+var h="";steps.forEach(function(s,i){h+='<div class="card"><h3>'+s[0]+'</h3><div id="s'+i+'"></div><button class="copy" onclick="cp('+i+')">Copy</button></div>'});
+document.getElementById("out").innerHTML=h;steps.forEach(function(s,i){document.getElementById("s"+i).textContent=s[1]})}
+function cp(i){navigator.clipboard.writeText(document.getElementById("s"+i).textContent)}
+gen();
+</script></body></html>
