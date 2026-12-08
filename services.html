@@ -1,16 +1,103 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gautam Kumar: YouTube thumbnails, Shorts and simple websites</title>
-<meta name="description" content="YouTube thumbnails from $25, one free sample. Simple static websites and landing pages. Small, honest, fast.">
-<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222;line-height:1.55}h1{margin-bottom:4px}.card{border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:12px 0}.p{font-weight:700;color:#0a7}small{color:#666}</style></head><body>
-<h1>Gautam Kumar</h1>
-<p>I'm a one-person freelancer from India. I make YouTube thumbnails and Shorts, and build simple static websites. I'm new to client work, so the first sample is free and you only pay if you like it.</p>
-<div class="card"><b>YouTube thumbnail</b> <span class="p">$25 each</span><br>One free sample for your next video. 24-hour turnaround. 2 revisions. Made in Canva and Photopea.</div>
-<div class="card"><b>Simple landing page or one-page site</b> <span class="p">from $60</span><br>Clean, mobile-friendly HTML/CSS page, hosted free on GitHub Pages or delivered as files. See my live work: <a href="index.html">Invoice reminder generator</a>, <a href="photo-to-pdf.html">Photo to PDF</a>, <a href="resume-checker.html">Resume keyword checker</a>.</div>
-<div class="card"><b>Shorts editing</b> <span class="p">$20 per Short</span><br>Captions, cuts and a hook in the first seconds. Send the raw clip.</div>
-<h2>How it works</h2>
-<ol><li>Send me a short note about the video or page you need.</li><li>I deliver the free sample (thumbnails) or a quote (websites).</li><li>If you like it, I invoice in USD. For small orders I bill in weekly batches.</li></ol>
-<h2>Be fair to both sides</h2>
-<p>I have no client reviews yet. My own channel, The Legend Story (<a href="https://www.youtube.com/@Gautamthyy">@Gautamthyy</a>), has AI-assisted story videos that I made and uploaded. That is my own content, not client work.</p>
-<p><b>Contact:</b> message u/GautamThumbDesign on Reddit, or find Gautam Kumar on YT Jobs.</p>
-<p><small>Prices are starting points and can change with scope.</small></p>
+<title>Gautam Kumar | YouTube thumbnails, Shorts and simple websites</title>
+<meta name="description" content="Freelance YouTube thumbnails from $25, Shorts editing, and simple landing pages. First thumbnail sample is free. 24-hour turnaround.">
+<style>
+:root{--ink:#0f172a;--mut:#5b6474;--bg:#f7f8fb;--ac:#4f46e5;--ac2:#7c3aed;--ok:#059669;--card:#fff;--line:#e5e7ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--ac)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+nav b{font-size:18px}nav .l a{margin-left:18px;text-decoration:none;color:var(--mut);font-size:14px}nav .l a:hover{color:var(--ink)}
+.hero{background:linear-gradient(135deg,#1e1b4b 0%,#4f46e5 55%,#7c3aed 100%);color:#fff;padding:72px 0 80px}
+.hero h1{font-size:clamp(30px,5.5vw,52px);line-height:1.12;margin:0 0 16px;letter-spacing:-.02em}
+.hero p{font-size:clamp(16px,2.2vw,20px);max-width:620px;color:#e0e7ff;margin:0 0 26px}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
+.b1{background:#fff;color:#3730a3}.b2{border:1px solid rgba(255,255,255,.5);color:#fff;margin-left:10px}
+.badges{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}.badges span{background:rgba(255,255,255,.14);padding:6px 12px;border-radius:20px;font-size:13px}
+section{padding:60px 0}h2{font-size:clamp(24px,3.5vw,34px);margin:0 0 8px;letter-spacing:-.01em}.sub{color:var(--mut);margin:0 0 30px}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:800px){.g3,.g2{grid-template-columns:1fr}.b2{margin:10px 0 0}.nav-hide{display:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h3{margin:0 0 4px;font-size:19px}.price{font-size:30px;font-weight:800;color:var(--ac);margin:6px 0}.price small{font-size:14px;color:var(--mut);font-weight:500}
+.card ul{padding-left:18px;margin:10px 0 0;color:var(--mut);font-size:15px}.pop{border:2px solid var(--ac);position:relative}
+.tag{position:absolute;top:-12px;left:18px;background:var(--ac);color:#fff;font-size:12px;padding:3px 10px;border-radius:20px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:800px){.thumbs{grid-template-columns:repeat(2,1fr)}}
+.thumbs a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}.thumbs img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+.steps{counter-reset:s}.step{position:relative;padding-left:52px;margin-bottom:20px}.step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700}
+.step b{display:block}.step span{color:var(--mut);font-size:15px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin:10px 0 0}
+.cta{background:#111827;color:#fff;text-align:center;border-radius:18px;padding:44px 22px}.cta p{color:#cbd5e1;max-width:560px;margin:8px auto 22px}.cta .btn{background:#fff;color:#111827}
+footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
+</style></head><body>
+<nav><div class="wrap"><b>Gautam Kumar</b><div class="l"><a href="#services">Services</a><a href="#work" class="nav-hide">Work</a><a href="#process" class="nav-hide">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Thumbnails and simple websites that are clear, fast and fairly priced.</h1>
+<p>I'm a one-person freelancer from India. I design YouTube thumbnails, edit Shorts and build simple landing pages. The first thumbnail sample is free, so you can judge the style before paying.</p>
+<a class="btn b1" href="#contact">Get a free sample</a><a class="btn b2" href="#services">See prices</a>
+<div class="badges"><span>Free first sample</span><span>24h thumbnail turnaround</span><span>2 revisions included</span><span>Honest: new to client work</span></div>
+</div></header>
+
+<section id="services"><div class="wrap">
+<h2>Services and prices</h2><p class="sub">Starting prices in USD. Scope can change the quote, and I will tell you before I start.</p>
+<div class="grid g3">
+<div class="card pop"><span class="tag">Most asked</span><h3>YouTube thumbnail</h3><div class="price">$25 <small>per thumbnail</small></div>
+<ul><li>One free sample for your next video</li><li>24-hour turnaround</li><li>2 revisions</li><li>2 variations for A/B tests: +$10</li></ul></div>
+<div class="card"><h3>Landing page</h3><div class="price">from $60 <small>one page</small></div>
+<ul><li>Clean, mobile-friendly HTML and CSS</li><li>Contact section and your copy</li><li>Delivered as files or hosted free on GitHub Pages</li></ul></div>
+<div class="card"><h3>Shorts editing</h3><div class="price">$20 <small>per Short</small></div>
+<ul><li>Cuts, captions and a strong first seconds</li><li>You send the raw clip</li><li>1 revision</li></ul></div>
+</div>
+<p class="note">Small orders are billed in weekly batches, so you pay one invoice instead of many small ones.</p>
+</div></section>
+
+<section id="work" style="background:#fff"><div class="wrap">
+<h2>Work you can check</h2><p class="sub">I have no client reviews yet, so here is what I have made myself.</p>
+<h3 style="margin:0 0 12px">My own channel: The Legend Story</h3>
+<div class="thumbs">
+<a href="https://www.youtube.com/watch?v=yFV-nV7x0IE"><img loading="lazy" alt="Warren Buffett story video thumbnail" src="https://img.youtube.com/vi/yFV-nV7x0IE/hqdefault.jpg"></a>
+<a href="https://www.youtube.com/watch?v=LjKtt044dKo"><img loading="lazy" alt="Jensen Huang story video thumbnail" src="https://img.youtube.com/vi/LjKtt044dKo/hqdefault.jpg"></a>
+<a href="https://www.youtube.com/watch?v=HSdiUX4tWjU"><img loading="lazy" alt="Elon Musk story video thumbnail" src="https://img.youtube.com/vi/HSdiUX4tWjU/hqdefault.jpg"></a>
+<a href="https://www.youtube.com/watch?v=r0qimlmf2oU"><img loading="lazy" alt="Zara story video thumbnail" src="https://img.youtube.com/vi/r0qimlmf2oU/hqdefault.jpg"></a>
+<a href="https://www.youtube.com/watch?v=U0B0QwWMWiE"><img loading="lazy" alt="Ratan Tata story video thumbnail" src="https://img.youtube.com/vi/U0B0QwWMWiE/hqdefault.jpg"></a>
+<a href="https://www.youtube.com/watch?v=iBalhxUWYpw"><img loading="lazy" alt="Steve Jobs story video thumbnail" src="https://img.youtube.com/vi/iBalhxUWYpw/hqdefault.jpg"></a>
+</div>
+<p class="note">These are videos from my own channel, <a href="https://www.youtube.com/@Gautamthyy">@Gautamthyy</a>. They are AI-assisted story videos that I made and uploaded. They are my own content, not client work.</p>
+<h3 style="margin:28px 0 12px">Small websites I built</h3>
+<div class="grid g3">
+<div class="card"><h3>Invoice reminder generator</h3><p style="color:var(--mut);margin:6px 0 10px">Write a polite payment reminder in seconds.</p><a href="index.html">Open tool</a></div>
+<div class="card"><h3>Photo to PDF</h3><p style="color:var(--mut);margin:6px 0 10px">Turn photos into one PDF in your browser.</p><a href="photo-to-pdf.html">Open tool</a></div>
+<div class="card"><h3>Resume keyword checker</h3><p style="color:var(--mut);margin:6px 0 10px">See which job keywords your resume is missing.</p><a href="resume-checker.html">Open tool</a></div>
+</div>
+</div></section>
+
+<section id="process"><div class="wrap">
+<h2>How it works</h2><p class="sub">Four steps, nothing hidden.</p>
+<div class="steps">
+<div class="step"><b>Tell me what you need</b><span>The video title and topic for a thumbnail, or a short brief for a page.</span></div>
+<div class="step"><b>Get the free sample or a quote</b><span>Thumbnails: one free sample within 24 hours. Websites and Shorts: a fixed quote.</span></div>
+<div class="step"><b>Review and revise</b><span>Two revisions are included. Tell me what to change and I fix it.</span></div>
+<div class="step"><b>Pay and receive final files</b><span>I invoice in USD after you approve. No payment is asked before you have seen the sample.</span></div>
+</div></div></section>
+
+<section id="faq" style="background:#fff"><div class="wrap">
+<h2>Questions</h2><p class="sub">Straight answers.</p>
+<details><summary>Do you have client reviews?</summary><p>Not yet. I am new to client work. That is why the first sample is free and why I show my own channel and tools instead of reviews.</p></details>
+<details><summary>Is the sample really free?</summary><p>Yes. One thumbnail sample for your next video. If you like it, we continue at $25 per thumbnail.</p></details>
+<details><summary>How fast do I get my thumbnail?</summary><p>24 hours for a thumbnail. Tell me if you need it sooner and I will say honestly if I can.</p></details>
+<details><summary>What tools do you use?</summary><p>Canva and Photopea for design. Plain HTML and CSS for websites.</p></details>
+<details><summary>How do I pay?</summary><p>I send an invoice in USD after you approve the work. For small jobs I bill once a week. I never ask for payment before you have seen the work, and I do not post payment details on this page.</p></details>
+<details><summary>Do you use AI?</summary><p>My own channel videos are AI-assisted and labelled that way. For client work, I tell you up front how I will make it.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="cta">
+<h2>Want a free sample?</h2>
+<p>Message me with your video title and topic. I reply on the platform you find me on.</p>
+<a class="btn" href="https://www.reddit.com/user/GautamThumbDesign/">Message u/GautamThumbDesign on Reddit</a>
+<p style="margin-top:18px;font-size:14px">Or find Gautam Kumar on YT Jobs.</p>
+</div></div></section>
+
+<footer><div class="wrap">© 2026 Gautam Kumar. Prices are starting points and can change with scope.</div></footer>
 </body></html>
