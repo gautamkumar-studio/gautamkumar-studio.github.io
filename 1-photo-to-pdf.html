@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo to PDF Converter - Free, Private, In Your Browser</title>
+<meta name="description" content="Convert JPG and PNG photos to one PDF. Free, no signup, files never leave your device.">
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;color:#222}
+#drop{border:2px dashed #888;border-radius:12px;padding:2rem;text-align:center}
+button{background:#1a56db;color:#fff;border:0;padding:.7rem 1.2rem;border-radius:8px;font-size:1rem;cursor:pointer;margin:.3rem}
+li{margin:.3rem 0}small{color:#666}select{padding:.4rem}</style></head><body>
+<h1>Photo to PDF Converter</h1>
+<p>Pick photos (JPG, PNG, WebP). They are combined into one PDF in the order shown. Everything runs in your browser. Nothing is uploaded.</p>
+<div id="drop"><input id="f" type="file" accept="image/*" multiple></div>
+<ol id="list"></ol>
+<p>Page size: <select id="size"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Fit to image</option></select>
+<button id="go" disabled>Make PDF</button> <small id="msg"></small></p>
+<h2>How it works</h2><p>Your photos are drawn on a canvas, saved as JPEG and written into a PDF file on your device. Close the tab and they are gone.</p>
+<h2>FAQ</h2><p><b>Is it free?</b> Yes. <b>Are my photos stored?</b> No, there is no server. <b>Can I reorder?</b> Use the up and down buttons.</p>
+<script>
+let files=[];const $=i=>document.getElementById(i);
+function render(){$('list').innerHTML='';files.forEach((f,i)=>{const li=document.createElement('li');li.textContent=f.name+' ';
+[['up',-1],['down',1],['remove',0]].forEach(([t,d])=>{const b=document.createElement('button');b.textContent=t;b.style.padding='.1rem .5rem';b.style.fontSize='.8rem';
+b.onclick=()=>{if(!d)files.splice(i,1);else{const j=i+d;if(j>=0&&j<files.length)[files[i],files[j]]=[files[j],files[i]]}render()};li.appendChild(b)});$('list').appendChild(li)});$('go').disabled=!files.length}
+$('f').onchange=e=>{files=files.concat([...e.target.files]);render()};
+const load=f=>new Promise((r,j)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});
+$('go').onclick=async()=>{$('msg').textContent='Working...';const enc=new TextEncoder(),parts=[],off=[];let len=0;
+const add=d=>{const b=typeof d==='string'?enc.encode(d):d;parts.push(b);len+=b.length};
+const obj=(n,d)=>{off[n]=len;add(n+' 0 obj\n');add(d);add('\nendobj\n')};
+const sz={a4:[595,842],letter:[612,792]}[$('size').value];const pages=[];add('%PDF-1.4\n');let n=3;const kids=[];
+for(const f of files){const im=await load(f);const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
+const jpg=new Uint8Array(await new Promise(r=>c.toBlob(b=>b.arrayBuffer().then(r),'image/jpeg',.92)));
+let pw,ph;if(sz){pw=sz[0];ph=sz[1]}else{pw=c.width*.75;ph=c.height*.75}
+const s=Math.min((pw-(sz?40:0))/c.width,(ph-(sz?40:0))/c.height),w=c.width*s,h=c.height*s,ox=(pw-w)/2,oy=(ph-h)/2;
+const io=n++,co=n++,po=n++;kids.push(po+' 0 R');
+off[io]=len;add(io+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+c.width+'/Height '+c.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>\nstream\n');add(jpg);add('\nendstream\nendobj\n');
+const cs='q '+w.toFixed(2)+' 0 0 '+h.toFixed(2)+' '+ox.toFixed(2)+' '+oy.toFixed(2)+' cm /Im Do Q';
+obj(co,'<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream');
+obj(po,'<</Type/Page/Parent 2 0 R/MediaBox [0 0 '+pw.toFixed(2)+' '+ph.toFixed(2)+']/Resources<</XObject<</Im '+io+' 0 R>>>>/Contents '+co+' 0 R>>')}
+obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids ['+kids.join(' ')+']/Count '+kids.length+'>>');
+const xr=len;let t='xref\n0 '+n+'\n0000000000 65535 f \n';for(let i=1;i<n;i++)t+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+add(t+'trailer\n<</Size '+n+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type:'application/pdf'}));a.download='photos.pdf';a.click();$('msg').textContent='Done: photos.pdf downloaded.'};
+</script></body></html>
